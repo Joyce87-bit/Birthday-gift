@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff6ec4,#7873f5,#42e695,#ffb347);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:white;
+    text-align:center;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:35px 25px;
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+    z-index:5;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:10px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 25px yellow,0 0 40px orange;
+}
+}
+
+.cake{
+    font-size:70px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+.message{
+    margin-top:15px;
+    font-size:1.1rem;
+    line-height:1.7;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    padding:14px 28px;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#ff1493;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+footer{
+    margin-top:20px;
+    opacity:.9;
+}
+
+/* Confetti */
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:18px;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+@media(max-width:480px){
+
+h1{
+font-size:2rem;
+}
+
+.message{
+font-size:1rem;
+}
+
+.cake{
+font-size:60px;
+}
+
+button{
+width:100%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="cake">🎂</div>
+
+<h1>Happy Birthday! <br>MUM</h1>
+
+<div class="message">
+Wishing you a day filled with love, laughter, happiness, and unforgettable memories.<br><br>
+
+May all your dreams come true and may this new year of your life bring endless joy and success.
+🎉🎁❤️
+</div>
+
+<button onclick="celebrate()">
+🎊 Celebrate!
+</button>
+
+<footer>
+Made with ❤️
+</footer>
+
+</div>
+
+<script>
+// Create Confetti
+const colors=[
+"#ff3b3b",
+"#ffd93d",
+"#6bcB77",
+"#4d96ff",
+"#ff6ec4",
+"#ffffff",
+"#ff914d"
+];
+
+function createConfetti(){
+
+for(let i=0;i<180;i++){
+
+let conf=document.createElement("div");
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+conf.style.width=(6+Math.random()*8)+"px";
+conf.style.height=(8+Math.random()*14)+"px";
+
+conf.style.opacity=Math.random();
+
+conf.style.animationDuration=(3+Math.random()*4)+"s";
+
+conf.style.animationDelay=Math.random()*4+"s";
+
+document.body.appendChild(conf);
+
+}
+}
+
+createConfetti();
+
+// Button celebration
+function celebrate(){
+
+for(let i=0;i<80;i++){
+
+let conf=document.createElement("div");
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+conf.style.width=(8+Math.random()*10)+"px";
+conf.style.height=(10+Math.random()*16)+"px";
+
+conf.style.animationDuration=(2+Math.random()*2)+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+conf.remove();
+},4000);
+
+}
+
+}
+</script>
+
+</body>
+</html>
